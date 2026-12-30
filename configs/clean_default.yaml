@@ -1,0 +1,50 @@
+job_name: default_cleanup
+mode: clean
+input:
+  path: data/inbox/
+  extensions:
+    - ".xlsx"
+    - ".csv"
+  sheet_name: null
+  header_row: 0
+  protect_formulas: true
+cleaning:
+  trim_whitespace: true
+  drop_blank_rows: true
+  casing:
+    full_name: title
+    email: lower
+    status: title
+  dates:
+    columns:
+      - "invoice_date"
+      - "due_date"
+    output_format: "YYYY-MM-DD"
+  currency_columns:
+    - "amount_due"
+    - "amount_paid"
+  phones:
+    columns:
+      - "phone"
+    default_country_code: "+254"
+dedup:
+  exact_keys:
+    - "email"
+    - "id"
+  keep: first
+  fuzzy_keys:
+    - "full_name"
+  fuzzy_threshold: 88
+output:
+  theme_config: configs/report_theme.yaml
+  build_toc: true
+  export_json: true
+  pdf_engine: "reportlab"
+  archive_by_status:
+    column: "status"
+    values:
+      - "Paid"
+      - "Closed"
+notify:
+  email_enabled: false
+  recipients: []

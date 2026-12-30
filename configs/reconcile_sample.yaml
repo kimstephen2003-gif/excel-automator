@@ -1,0 +1,8 @@
+mode: reconcile
+file_a: tests/fixtures/reconcile_a.xlsx
+file_b: tests/fixtures/reconcile_b.xlsx
+key_columns:
+  - "id"
+compare_columns:
+  - "amount_due"
+  - "status"

@@ -1,0 +1,10 @@
+mode: merge
+source_dir: data/inbox/
+alias_map:
+  "Client Name": full_name
+  "full name": full_name
+  "Email Address": email
+  "Phone Number": phone
+  "Tel": phone
+  "Amount": amount_due
+  "Total Due": amount_due

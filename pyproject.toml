@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "excel-automator"
+version = "0.1.0"
+description = "Local-first external Python CLI for automating messy Excel and CSV workflows."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    "rapidfuzz>=3.9",
+    "PyYAML>=6.0",
+    "pydantic>=2.7",
+    "typer>=0.12",
+    "rich>=13.7",
+    "matplotlib>=3.8",
+    "reportlab>=4.1",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+excel-com = ["pywin32>=308; sys_platform == 'win32'"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+excel-automator = "excel_automator.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
